@@ -1,0 +1,11 @@
+# Archivos del sistema
+%SystemDrive%/
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Configuración y pruebas locales
+.env
+.env.*
+node_modules/
+__pycache__/
