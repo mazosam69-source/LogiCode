@@ -177,6 +177,17 @@ button, summary { cursor: pointer; }
   .boton.oscuro { padding: .5rem 1rem; gap: .45rem; }
 }
 
+@media (max-width: 22rem) {
+  .marca { font-size: 1.27rem; }
+  .boton.oscuro { padding: .5rem .75rem; }
+  .navegacion { font-size: .85rem; }
+}
+
+@supports not (aspect-ratio: 1) {
+  .marca img { margin-right: .35rem; }
+  .flecha { margin-left: .5rem; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
