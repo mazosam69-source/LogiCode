@@ -34,7 +34,7 @@ function iniciarCatalogo() {
 
   function actualizarSeleccion() {
     const marcados = Array.from(seleccion);
-    escogidos.replaceChildren();
+    escogidos.textContent = "";
     for (const [servicio, fila] of filas) {
       fila.querySelector("input").checked = seleccion.has(servicio);
     }

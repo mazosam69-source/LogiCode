@@ -104,3 +104,8 @@ textarea { resize: vertical; }
 @media (min-width: 52rem) and (min-height: 46rem) {
   .seleccion { position: sticky; top: 1rem; }
 }
+
+@supports not (aspect-ratio: 1) {
+  #filtros button, .acciones > * { margin: 0 .45rem .45rem 0; }
+  #lista input { margin-right: .8rem; }
+}
