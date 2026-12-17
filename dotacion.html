@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dotación industrial · Proyecto | LogiCode</title>
+  <meta name="description" content="Explora cómo una página de dotaciones convierte la elección de una categoría en una consulta de producto.">
+  <link rel="icon" href="img/logo/logicode.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/dotacion.css">
+  <script defer src="js/dotacion.js"></script>
+</head>
+<body>
+  <header class="cabecera contenedor">
+    <a class="marca" href="index.html"><img src="img/logo/logicode.svg" width="44" height="32" alt="">LogiCode</a>
+    <a class="volver" href="index.html#proyectos">← Proyectos</a>
+  </header>
+  <main>
+    <section class="portada">
+      <div class="contenedor">
+        <p>Proyecto web</p>
+        <h1>Dotación<br><span>industrial</span></h1>
+        <a href="#consulta">Explorar las categorías ↓</a>
+      </div>
+    </section>
+    <div class="contenedor caso">
+      <section>
+        <h2>Del producto a la consulta</h2>
+        <p>Una persona que busca un arnés y otra que necesita recargar un extintor llegan a la misma página. Organicé los productos en cuatro categorías para que cada una pueda ir directo a lo que busca.</p>
+        <p>En el sitio original, al elegir una categoría se prepara una consulta para WhatsApp. Aquí puedes probar el paso previo al envío.</p>
+        <p class="nota">Vista adaptada por LogiCode con imagen ilustrativa. Se omitieron la identidad y los datos de contacto del negocio.</p>
+      </section>
+      <section id="consulta">
+        <h2>Prueba la consulta</h2>
+        <label for="categoria">¿Qué necesitas?</label>
+        <select id="categoria">
+          <option>Dotación</option>
+          <option>Seguridad industrial</option>
+          <option>Primeros auxilios</option>
+          <option>Extintores</option>
+        </select>
+        <div aria-live="polite">
+          <p id="descripcion"></p>
+          <h3>Vista previa del mensaje</h3>
+          <p id="consulta-previa"></p>
+        </div>
+        <p class="nota">Esta demostración no envía mensajes.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="pie contenedor">
+    <a class="volver" href="index.html#proyectos">← Volver a proyectos</a>
+    <a class="boton" href="catalogo-pro.html?servicio=presentacion&amp;servicio=whatsapp">Cotizar una web similar ↗</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,69 @@
+/* Vista adaptada del proyecto de dotaciones */
+.portada {
+  display: flex;
+  align-items: center;
+  min-height: clamp(24rem, 44vw, 44rem);
+  background: #171512 url("../img/dotacion.webp") center / cover;
+  color: white;
+}
+
+.portada p {
+  padding-left: .8rem;
+  border-left: 2rem solid #ffa026;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  line-height: 1;
+}
+
+.portada h1 {
+  margin: 1.7rem 0 2.1rem;
+  font-size: clamp(2.35rem, 8.7vw, 9rem);
+  text-transform: uppercase;
+  line-height: .92;
+}
+
+.portada span, .portada a:hover { color: #ff9f24; }
+.portada a { padding: .8rem 0; font-weight: 700; }
+.portada :focus-visible { outline-color: white; }
+
+.caso {
+  display: grid;
+  gap: 2rem;
+  padding: clamp(2.5rem, 6vw, 6rem) 0;
+  align-items: start;
+}
+
+.caso h2 { margin-bottom: 1.4rem; font-size: clamp(1.8rem, 3vw, 2.6rem); }
+.caso h3 { margin-top: 1.4rem; font-size: 1.15rem; letter-spacing: -.02em; }
+.caso p { margin-top: .8rem; }
+.nota { color: var(--secundario); font-size: .95rem; }
+#consulta { padding: clamp(1.25rem, 3vw, 2.5rem); background: #f0eee6; }
+
+select {
+  display: block;
+  margin-top: .5rem;
+  width: 100%;
+  padding: .7rem;
+  border: 1px solid;
+  border-radius: 0;
+  color: inherit;
+  background: white;
+  font: inherit;
+}
+
+#consulta-previa { padding: 1rem; border-left: 4px solid #ff9f24; background: white; }
+
+@media (min-width: 50rem) {
+  .caso { grid-template-columns: 1fr 1fr; gap: 8%; }
+}
+
+@media (max-width: 44rem) {
+  .portada {
+    align-items: flex-end;
+    padding: 14rem 0 2.2rem;
+    background-position: 78% center;
+    background-image: linear-gradient(transparent 25%, #10100fee 78%), url("../img/dotacion.webp");
+  }
+  .portada h1 { font-size: 13vw; margin: 1rem 0; }
+}
