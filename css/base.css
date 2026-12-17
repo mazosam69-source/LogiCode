@@ -1,0 +1,186 @@
+/* Tipografía local y colores de LogiCode */
+@font-face {
+  font-family: "DM Sans";
+  src: url("../fuentes/DMSans_400Regular.woff") format("woff");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("../fuentes/DMSans_700Bold.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Fraunces;
+  src: url("../fuentes/Fraunces_400Regular_Italic.woff") format("woff");
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --papel: #faf9f5;
+  --tinta: #151719;
+  --azul: #164bdf;
+  --secundario: #484c51;
+  --linea: #d6d6cf;
+  --margen: clamp(1.25rem, 6vw, 6.5rem);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font: 1rem/1.55 "DM Sans", Arial, sans-serif;
+}
+
+h1, h2, h3, p, figure { margin: 0; }
+
+h1, h2, h3 {
+  line-height: 1.05;
+  letter-spacing: -.05em;
+}
+
+h1 { font-size: clamp(2.65rem, 6.2vw, 5.55rem); }
+h2 { font-size: clamp(2.1rem, 4.2vw, 3.8rem); }
+h3 { font-size: clamp(1.4rem, 2.3vw, 2rem); }
+
+em {
+  color: var(--azul);
+  font: italic 400 1em/1.06 Fraunces, Georgia, serif;
+  letter-spacing: -.055em;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: .25em;
+  text-decoration-thickness: .07em;
+}
+
+a:hover { color: var(--azul); }
+img { display: block; max-width: 100%; height: auto; }
+button, input, textarea { color: inherit; font: inherit; }
+button, summary { cursor: pointer; }
+[hidden] { display: none !important; }
+[id] { scroll-margin-top: 1.25rem; }
+:focus-visible { outline: 3px solid var(--azul); outline-offset: 5px; }
+::selection { background: #c8dbff; color: var(--tinta); }
+
+.contenedor {
+  width: calc(100% - 2 * var(--margen));
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+/* Encabezado y navegación */
+.saltar {
+  position: absolute;
+  top: -10rem;
+  left: 1rem;
+  z-index: 5;
+  padding: .75rem;
+  background: white;
+}
+
+.saltar:focus { top: .5rem; }
+
+.cabecera, .marca, .navegacion, .pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.cabecera {
+  min-height: clamp(4.8rem, 7vw, 6.25rem);
+  border-bottom: 1px solid var(--linea);
+}
+
+.marca {
+  gap: .4rem;
+  color: var(--tinta);
+  font-size: clamp(1.5rem, 2.4vw, 1.95rem);
+  font-weight: 700;
+  letter-spacing: -.07em;
+  text-decoration: none;
+}
+
+.marca img { width: 1.45em; }
+.navegacion { gap: clamp(1.5rem, 3.2vw, 3.3rem); }
+.navegacion a, .volver { padding: .75rem 0; text-decoration: none; }
+.volver { font-weight: 700; }
+
+/* Acciones compartidas */
+.boton {
+  display: inline-flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: .85rem;
+  padding: .75rem 1.45rem;
+  border: 0;
+  border-radius: 4rem;
+  background: var(--azul);
+  color: white;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color .2s;
+}
+
+.boton:hover { background: #0833ac; color: white; }
+.boton.oscuro { min-height: 2.85rem; padding: .55rem 1.25rem; background: var(--tinta); }
+.boton.oscuro:hover { background: var(--azul); }
+
+.flecha {
+  width: 1.17em;
+  height: 1.17em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.rotulo {
+  color: var(--azul);
+  font: 700 .8rem/1.5 "Courier New", monospace;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+/* Pie de página */
+.pie {
+  flex-wrap: wrap;
+  padding: 1.6rem 0;
+  border-top: 1px solid var(--linea);
+}
+
+.correo { overflow-wrap: anywhere; }
+
+@media (max-width: 45rem) {
+  .cabecera { flex-wrap: wrap; gap: .25rem; padding: .85rem 0; }
+  .navegacion { order: 3; width: 100%; gap: .5rem; }
+  .navegacion a { padding: .55rem 0; }
+  .boton.oscuro, .volver, .navegacion, .pie { font-size: .925rem; }
+  .boton.oscuro { padding: .5rem 1rem; gap: .45rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
