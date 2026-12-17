@@ -23,21 +23,23 @@
     <noscript>Para armar una lista, activa JavaScript. También puedes escribirme al correo del pie de página.</noscript>
     <div id="productos" class="catalogo" hidden>
       <section aria-label="Servicios de LogiCode">
+        <a class="acceso-seleccion" id="ir-seleccion" href="#seleccion">Ver selección ↓</a>
         <label class="buscador">Buscar servicios
-          <input type="search" id="busqueda" placeholder="Prueba con «catálogo» o «WhatsApp»">
+          <input type="search" id="busqueda" placeholder="Catálogo, WhatsApp…">
         </label>
         <div id="filtros" role="group" aria-label="Filtrar por categoría"></div>
         <p id="resultados" role="status"></p>
         <button id="limpiar" type="button" hidden>Limpiar filtros</button>
         <div id="lista"></div>
       </section>
-      <aside class="seleccion" aria-labelledby="titulo-seleccion">
+      <aside id="seleccion" tabindex="-1" class="seleccion" aria-labelledby="titulo-seleccion">
         <h2 id="titulo-seleccion">Tu selección</h2>
         <p id="vacio">Agrega un servicio para empezar.</p>
         <ul id="escogidos"></ul>
         <a class="boton" id="revisar" href="admin.html" hidden>Revisar solicitud →</a>
         <button id="vaciar" type="button" hidden>Vaciar selección</button>
         <p class="aviso" role="status" id="estado"></p>
+        <a class="volver-lista" href="#productos">Volver a los servicios ↑</a>
       </aside>
     </div>
   </main>

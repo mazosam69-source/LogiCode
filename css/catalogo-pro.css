@@ -20,6 +20,23 @@
 }
 
 .interior button:hover { color: var(--azul); }
+.acceso-seleccion, .volver-lista {
+  display: block;
+  padding: .7rem 0;
+  color: var(--azul);
+  font-weight: 700;
+}
+
+.acceso-seleccion {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin-bottom: .85rem;
+  border-bottom: 1px solid var(--linea);
+  background: var(--papel);
+}
+
+.catalogo section input, .catalogo section button { scroll-margin-top: 4rem; }
 .buscador, .revision label { font-weight: 700; }
 
 .buscador input, textarea {
@@ -98,6 +115,7 @@ textarea { resize: vertical; }
 .acciones { gap: 1.5rem; margin: 1.5rem 0 1rem; }
 
 @media (min-width: 52rem) {
+  .acceso-seleccion, .volver-lista { display: none; }
   .catalogo { grid-template-columns: minmax(0, 1.8fr) minmax(19rem, 1fr); gap: 6%; }
 }
 

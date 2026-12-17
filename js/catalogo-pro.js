@@ -5,6 +5,7 @@ function iniciarCatalogo() {
   const resultados = document.getElementById("resultados");
   const limpiar = document.getElementById("limpiar");
   const escogidos = document.getElementById("escogidos");
+  const acceso = document.getElementById("ir-seleccion");
   const revisar = document.getElementById("revisar");
   const vaciar = document.getElementById("vaciar");
   const estado = document.getElementById("estado");
@@ -21,7 +22,7 @@ function iniciarCatalogo() {
     let cantidad = 0;
     for (const [servicio, fila] of filas) {
       const coincide = categoria === "Todos" || categoria === servicio.categoria;
-      fila.hidden = !coincide || !normalizar(fila.textContent).includes(termino);
+      fila.hidden = !coincide || !normalizar(servicio.categoria + " " + fila.textContent).includes(termino);
       if (!fila.hidden) cantidad++;
     }
     for (const boton of filtros.children) {
@@ -55,6 +56,7 @@ function iniciarCatalogo() {
     document.getElementById("vacio").hidden = seleccion.size > 0;
     revisar.hidden = vaciar.hidden = !seleccion.size;
     revisar.href = rutaConSeleccion("admin.html", marcados);
+    acceso.textContent = "Ver selección (" + seleccion.size + ") ↓";
     estado.textContent = "Servicios elegidos · " + seleccion.size;
     try {
       localStorage.setItem(claveSeleccion, JSON.stringify(marcados.map(({ id }) => id)));
