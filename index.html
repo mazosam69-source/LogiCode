@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/portafolio.css">
   <script defer src="js/entradas.js"></script>
+  <script defer src="js/computador-3d.js"></script>
   <script defer src="js/portafolio.js"></script>
 </head>
 <body id="inicio">
@@ -42,10 +43,50 @@
           </a>
         </div>
       </div>
-      <div class="ilustracion" aria-hidden="true">
-        <img src="img/computador.webp" alt="" width="1391" height="1131" fetchpriority="high">
-        <svg class="destello grande" viewBox="0 0 13 13"><path d="M6 0h1v3h1v2h2v1h3v1h-3v1H8v2H7v3H6v-3H5V8H3V7H0V6h3V5h2V3h1z"/></svg>
-        <svg class="destello chico" viewBox="0 0 13 13"><path d="M6 0h1v3h1v2h2v1h3v1h-3v1H8v2H7v3H6v-3H5V8H3V7H0V6h3V5h2V3h1z"/></svg>
+      <div class="ilustracion">
+        <div class="escenario-3d" id="escenario-computador" role="group" tabindex="0"
+             aria-label="Computador 3D interactivo de LogiCode"
+             aria-describedby="instruccion-computador"
+             aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home">
+          <div class="equipo-3d" aria-hidden="true">
+            <div class="monitor-3d">
+              <div class="monitor-cara monitor-frente">
+                <div class="monitor-marco">
+                  <div class="monitor-pantalla">
+                    <span class="simbolo-codigo">&lt;/&gt;</span>
+                    <span class="nombre-pantalla">LOGICODE</span>
+                  </div>
+                </div>
+                <div class="monitor-controles">
+                  <span class="rejilla-sonido"></span>
+                  <span class="luz-encendido"></span>
+                  <span class="unidad-disco"><i></i></span>
+                </div>
+              </div>
+              <div class="monitor-cara monitor-trasera">
+                <span class="sello-trasero">LOGICODE · WEB</span>
+                <span class="ventilacion-trasera"></span>
+                <span class="puertos-traseros"><i></i><i></i><i></i></span>
+              </div>
+              <div class="monitor-cara monitor-lateral monitor-lateral-derecho">
+                <span class="rejilla-lateral"></span>
+              </div>
+              <div class="monitor-cara monitor-lateral monitor-lateral-izquierdo"></div>
+              <div class="monitor-cara monitor-horizontal monitor-superior"></div>
+              <div class="monitor-cara monitor-horizontal monitor-inferior"></div>
+            </div>
+            <div class="teclado-3d">
+              <div class="teclado-cuerpo">
+                <span class="teclado-teclas"></span>
+                <span class="tecla-espacio"></span>
+              </div>
+            </div>
+            <div class="raton-3d"><span></span></div>
+          </div>
+        </div>
+        <p class="instruccion-360" id="instruccion-computador" role="status">
+          Modelo 3D del computador de LogiCode.
+        </p>
       </div>
     </section>
 
@@ -53,21 +94,21 @@
       <h2 id="titulo-proyectos">Proyectos</h2>
       <div class="galeria">
         <article data-entrada="0">
-          <a class="proyecto" href="dotacion.html">
+          <a class="proyecto" href="https://mazosam69-source.github.io/DotacionesIndustrialesMF/">
             <div class="vista industrial" aria-hidden="true">
               <img src="img/dotacion.webp" width="1500" height="750" alt="" loading="lazy">
-              <span>Dotación<br><b>industrial</b></span>
+              <span>Dotaciónes<br><b>industriales</b></span>
             </div>
             <div class="ficha">
-              <p class="rotulo">Sitio web · Vista adaptada</p>
-              <h3>Dotación industrial</h3>
-              <p>Organicé la ropa de trabajo, los equipos de seguridad, los botiquines y los extintores por categoría. Al elegir una, la consulta para WhatsApp queda lista.</p>
-              <span class="enlace">Probar la consulta ↗</span>
+              <p class="rotulo">Landing Page · Vista adaptada</p>
+              <h3>Dotaciónes industriales</h3>
+              <p>Solicite una página Web estatica para impulsar las ventas de su negoció, Digitalizar su tienda, Permitir saber donde esta ubicado o lo que necesite su local.</p>
+              <span class="enlace">Ver proyecto ↗</span>
             </div>
           </a>
         </article>
         <article data-entrada="1">
-          <a class="proyecto" href="img/canela.webp">
+          <a class="proyecto" href="https://mazosam69-source.github.io/CANELA/Login/index.html">
             <div class="vista panel">
               <img src="img/canela.webp" width="1265" height="816" alt="Panel de CANELA con el inventario aún sin conectar" loading="lazy">
             </div>
@@ -75,7 +116,42 @@
               <p class="rotulo">Inventario · En construcción</p>
               <h3>CANELA</h3>
               <p>Estoy desarrollando un inventario para restaurantes. Ya diseñé el panel y el modelo de datos. Falta conectarlos para consultar existencias y vencimientos.</p>
-              <span class="enlace">Ampliar el panel ↗</span>
+              <span class="enlace">Ver proyecto ↗</span>
+            </div>
+          </a>
+        </article>
+        <article data-entrada="2">
+          <a class="proyecto" href="https://mazosam69-source.github.io/CATALOGOPRO/catalogo-pro.html">
+            <div class="vista catalogo-pro" aria-hidden="true">
+              <div class="prototipo">
+                <div class="prototipo-cabecera">
+                  <span>CATÁLOGO PRO</span>
+                  <b>Carrito 0</b>
+                </div>
+                <div class="prototipo-portada">
+                  <div class="prototipo-presentacion">
+                    <span>NUEVA COLECCIÓN · 2026</span>
+                    <strong>Estilo que<br>deja huella.</strong>
+                  </div>
+                  <div class="prototipo-oferta">
+                    <span>Selección semanal</span>
+                    <strong>30% OFF</strong>
+                  </div>
+                </div>
+                <div class="prototipo-categorias">
+                  <b>Todos</b><span>Camisas</span><span>Jeans</span><span>Calzado</span>
+                </div>
+                <div class="prototipo-productos">
+                  <strong>Productos</strong>
+                  <span>Filtros por talla, color y precio</span>
+                </div>
+              </div>
+            </div>
+            <div class="ficha">
+              <p class="rotulo">Catálogo de moda · Tienda en línea</p>
+              <h3>Catálogo Pro</h3>
+              <p>Solicite una pagina web Interactiva para su negocio de ropa, comida, spa, calzado, etc. con filtros por categoría, precio, disponibilidad, talla y color, además de carrito de compra.</p>
+              <span class="enlace">Ver proyecto ↗</span>
             </div>
           </a>
         </article>
@@ -86,7 +162,7 @@
           <h3>Catálogo de LogiCode</h3>
           <p>En los catálogos de ropa trabajé con tallas, colores y carritos de compra. Aquí puedes probar el buscador y armar una lista con mis servicios para pedir una cotización por correo.</p>
         </div>
-        <a class="boton oscuro" href="catalogo-pro.html">Probar el catálogo ↗</a>
+        <a class="boton oscuro" href="catalogo-pro.html">Armar una cotización ↗</a>
       </article>
     </section>
 

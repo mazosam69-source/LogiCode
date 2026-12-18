@@ -15,7 +15,7 @@ function activarEntradas(raiz = document) {
   function detenerEntrada(elemento) {
     atendidos.add(elemento);
     observador.unobserve(elemento);
-    activos.get(elemento)?.cancel();
+    for (const entrada of activos.get(elemento) || []) entrada.cancel();
     activos.delete(elemento);
   }
 
@@ -26,17 +26,34 @@ function activarEntradas(raiz = document) {
       detenerEntrada(elemento);
       if (preferencia.matches || elemento.matches(":focus-within")) continue;
       const orden = Math.min(4, Math.max(0, Number(elemento.dataset.entrada) || 0));
-      const entrada = elemento.animate([
-        { opacity: 0, transform: "translateY(18px)" },
-        { opacity: 1, transform: "translateY(0)" }
+      const esMovil = matchMedia("(max-width: 46.999rem)").matches;
+      const entradas = [elemento.animate([
+        { opacity: 0, transform: `translateY(${esMovil ? 24 : 34}px) scale(.97)` },
+        { opacity: 1, transform: "translateY(0) scale(1)" }
       ], {
         duration: 480,
-        delay: orden * 60,
+        delay: orden * 90,
         easing: "cubic-bezier(.2,.7,.2,1)",
         fill: "backwards"
-      });
-      activos.set(elemento, entrada);
-      entrada.onfinish = entrada.oncancel = () => activos.delete(elemento);
+      })];
+      for (const visual of elemento.querySelectorAll(".vista img, .prototipo")) {
+        entradas.push(visual.animate([
+          { transform: `scale(${esMovil ? 1.12 : 1.16})` },
+          { transform: "scale(1)" }
+        ], {
+          duration: 820,
+          delay: orden * 90,
+          easing: "cubic-bezier(.2,.7,.22,1)",
+          fill: "backwards"
+        }));
+      }
+      activos.set(elemento, entradas);
+      let pendientes = entradas.length;
+      const finalizar = () => {
+        pendientes--;
+        if (pendientes === 0 && activos.get(elemento) === entradas) activos.delete(elemento);
+      };
+      for (const entrada of entradas) entrada.onfinish = entrada.oncancel = finalizar;
     }
   }, { threshold: 0 });
 
@@ -47,7 +64,9 @@ function activarEntradas(raiz = document) {
   }
 
   function cancelarActivas() {
-    for (const entrada of activos.values()) entrada.cancel();
+    for (const entradas of activos.values()) {
+      for (const entrada of entradas) entrada.cancel();
+    }
     activos.clear();
   }
 
