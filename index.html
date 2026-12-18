@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/portafolio.css">
   <script defer src="js/entradas.js"></script>
+  <script defer src="js/vendor/three.min.js"></script>
   <script defer src="js/computador-3d.js"></script>
   <script defer src="js/portafolio.js"></script>
 </head>
@@ -44,48 +45,24 @@
         </div>
       </div>
       <div class="ilustracion">
-        <div class="escenario-3d" id="escenario-computador" role="group" tabindex="0"
+        <div class="escenario-3d" id="escenario-computador" role="group"
              aria-label="Computador 3D interactivo de LogiCode"
              aria-describedby="instruccion-computador"
-             aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home">
-          <div class="equipo-3d" aria-hidden="true">
-            <div class="monitor-3d">
-              <div class="monitor-cara monitor-frente">
-                <div class="monitor-marco">
-                  <div class="monitor-pantalla">
-                    <span class="simbolo-codigo">&lt;/&gt;</span>
-                    <span class="nombre-pantalla">LOGICODE</span>
-                  </div>
-                </div>
-                <div class="monitor-controles">
-                  <span class="rejilla-sonido"></span>
-                  <span class="luz-encendido"></span>
-                  <span class="unidad-disco"><i></i></span>
-                </div>
-              </div>
-              <div class="monitor-cara monitor-trasera">
-                <span class="sello-trasero">LOGICODE · WEB</span>
-                <span class="ventilacion-trasera"></span>
-                <span class="puertos-traseros"><i></i><i></i><i></i></span>
-              </div>
-              <div class="monitor-cara monitor-lateral monitor-lateral-derecho">
-                <span class="rejilla-lateral"></span>
-              </div>
-              <div class="monitor-cara monitor-lateral monitor-lateral-izquierdo"></div>
-              <div class="monitor-cara monitor-horizontal monitor-superior"></div>
-              <div class="monitor-cara monitor-horizontal monitor-inferior"></div>
-            </div>
-            <div class="teclado-3d">
-              <div class="teclado-cuerpo">
-                <span class="teclado-teclas"></span>
-                <span class="tecla-espacio"></span>
-              </div>
-            </div>
-            <div class="raton-3d"><span></span></div>
-          </div>
+             data-webgl="estatico">
+          <canvas class="lienzo-computador" id="lienzo-computador"
+                  aria-hidden="true" hidden></canvas>
+          <img class="fallback-computador" id="fallback-computador"
+               src="img/computador.webp" width="1400" height="1400"
+               alt="Computador retro beige con teclado individual, mouse y pantalla azul">
         </div>
+        <label class="control-inclinacion" id="control-inclinacion" hidden>
+          <span>Inclinación vertical</span>
+          <input id="inclinacion-computador" type="range"
+                 min="-28" max="38" value="-5" step="1"
+                 aria-label="Ajustar inclinación vertical del computador">
+        </label>
         <p class="instruccion-360" id="instruccion-computador" role="status">
-          Modelo 3D del computador de LogiCode.
+          Vista estática del computador. Si WebGL está disponible, podrás girarlo.
         </p>
       </div>
     </section>
